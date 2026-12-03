@@ -1,0 +1,39 @@
+:root{--bg:#f2f4f6;--pn:#fff;--ink:#16202a;--mu:#5d6b78;--ln:#dde2e7;--ac:#0e6e68;--acs:#dff1ef;--bad:#b3261e;--bads:#fbe4e2;--wn:#8a5a00;--wns:#fbefd5;--ok:#2d6a3e;--oks:#e0f1e5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--pn:#18222b;--ink:#e6ecf1;--mu:#97a5b2;--ln:#2b3844;--ac:#4cc3b9;--acs:#14403d;--bad:#ff8f86;--bads:#47201d;--wn:#f0c36a;--wns:#43330f;--ok:#7fd096;--oks:#173a22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--pn:#18222b;--ink:#e6ecf1;--mu:#97a5b2;--ln:#2b3844;--ac:#4cc3b9;--acs:#14403d;--bad:#ff8f86;--bads:#47201d;--wn:#f0c36a;--wns:#43330f;--ok:#7fd096;--oks:#173a22;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--pn);border-right:1px solid var(--ln);padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+aside h1{font-size:18px;margin:0 6px 14px;font-weight:600}
+.nav{all:unset;cursor:pointer;padding:8px 10px;border-radius:6px;color:var(--mu)}
+.nav:hover{background:var(--bg)}.nav.on{background:var(--acs);color:var(--ac);font-weight:600}
+.nav:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.who{margin-top:auto;font-size:13px;color:var(--mu)}
+main{padding:24px 28px;max-width:1100px;width:100%}
+h2{font-size:22px;margin:0 0 16px;font-weight:600}h3{font-size:15px;margin:0 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+input,select,textarea{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:7px 10px}
+textarea{width:100%;min-height:90px}
+.btn{cursor:pointer;border:1px solid var(--ln);background:var(--pn);border-radius:6px;padding:7px 13px}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:600}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:8px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th{text-align:left;font-weight:500;color:var(--mu);font-size:13px;padding:9px 12px;border-bottom:1px solid var(--ln)}
+td{padding:10px 12px;border-bottom:1px solid var(--ln)}tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12.5px;background:var(--bg);border:1px solid var(--ln)}
+.tag.bad{background:var(--bads);color:var(--bad);border-color:transparent}.tag.wn{background:var(--wns);color:var(--wn);border-color:transparent}
+.tag.ok{background:var(--oks);color:var(--ok);border-color:transparent}.tag.ac{background:var(--acs);color:var(--ac);border-color:transparent}
+.mu{color:var(--mu)}.grid{display:grid;grid-template-columns:1fr 300px;gap:18px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:16px;margin-bottom:14px}
+.cm{border-top:1px solid var(--ln);padding:10px 0}.cm:first-of-type{border-top:0}
+.meter{height:6px;border-radius:3px;background:var(--bg);margin:4px 0 10px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ac)}
+.meter.bad i{background:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:14px}.stat b{font-size:30px;font-weight:600;display:block}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}.form{max-width:560px}.form input,.form select{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap;align-items:center}aside h1{width:100%;margin-bottom:4px}.who{margin:0;width:100%}main{padding:16px}.grid{grid-template-columns:1fr}}
