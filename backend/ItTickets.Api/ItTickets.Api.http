@@ -1,0 +1,6 @@
+@ItTickets.Api_HostAddress = http://localhost:5219
+
+GET {{ItTickets.Api_HostAddress}}/api/tickets
+Accept: application/json
+
+###

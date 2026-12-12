@@ -8,9 +8,13 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.pnpm-store/
 dist
 dist-ssr
 *.local
+backend/ItTickets.Api/Data/*.db
+backend/ItTickets.Api/Data/*.db-shm
+backend/ItTickets.Api/Data/*.db-wal
 
 # Editor directories and files
 .vscode/*
