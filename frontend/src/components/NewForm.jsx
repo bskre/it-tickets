@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PRIO, CATS, uname } from '../lib';
+import { PRIO, CATS } from '../lib';
 
 export default function NewForm({ add }) {
   const [v, setV] = useState({ type: 'Инцидент', subject: '', desc: '', priority: 'Средний', category: Object.keys(CATS)[0] });
@@ -39,7 +39,7 @@ export default function NewForm({ add }) {
       <select value={v.category} onChange={set('category')}>
         {Object.keys(CATS).map((c) => <option key={c}>{c}</option>)}
       </select>
-      <p className="mu">Исполнитель назначится автоматически по категории: {uname(CATS[v.category])}.</p>
+      <p className="mu">Исполнитель пока не назначен. Его можно назначить позже в карточке заявки.</p>
       {err && <p style={{ color: 'var(--bad)' }} role="alert">{err}</p>}
       <button className="btn pri" onClick={submit}>Создать заявку</button>
     </div>

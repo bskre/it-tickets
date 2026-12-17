@@ -4,8 +4,8 @@ import { exportExcel } from '../exportExcel';
 import { Badge, SlaTag } from './Badge.jsx';
 
 export default function List({ me, tickets, now, open, mine }) {
-  const [f, setF] = useState({ q: '', st: '', type: '', as: '' });
-  const upd = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const [f, setF] = useState({ q: '', st: '', type: '', as: '' })
+  const upd = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const rows = tickets
     .filter(
       (t) =>
@@ -14,8 +14,8 @@ export default function List({ me, tickets, now, open, mine }) {
         (!f.as || t.assignee === f.as) &&
         (!f.q || (t.subject + t.id).toLowerCase().includes(f.q.toLowerCase()))
     )
-    .sort((a, b) => b.created - a.created);
-
+    .sort((a, b) => b.created - a.created)
+    
   return (
     <div>
       <h2>{mine ? 'Мои заявки' : 'Заявки'}</h2>

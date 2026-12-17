@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ItTickets.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+70d30b38a4ff88cd83ea887aeadb8694ff54cca4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6c9c465d52ad834374b747c023ba2bcf1b6353be")]
 [assembly: System.Reflection.AssemblyProductAttribute("ItTickets.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ItTickets.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { USERS, CATS } from './lib';
-import { createTicket, getTickets } from './api';
+import { createTicket, getTickets, updateTicket } from './api';
 import List from './components/List.jsx';
 import NewForm from './components/NewForm.jsx';
 import Detail from './components/Detail.jsx';
 import Report from './components/Report.jsx';
+import { TicketEditProvider } from './contexts/TicketEditContext.jsx';
 
 export default function App() {
   const [tickets, setTickets] = useState(null);
@@ -44,6 +45,11 @@ export default function App() {
   if (!tickets) return <main>{loadError ? `Не удалось загрузить заявки: ${loadError}` : 'Загрузка…'}</main>;
 
   const upd = (id, fn) => setTickets((ts) => ts.map((t) => (t.id === id ? fn(t) : t)));
+  const editTicket = async (id, changes) => {
+    const updated = await updateTicket(id, changes, me.id);
+    setTickets((ts) => ts.map((ticket) => ticket.id === id ? updated : ticket));
+    return updated;
+  };
   const add = async (v) => {
     const ticket = await createTicket(v, me.id);
     setTickets((current) => [ticket, ...(current || [])]);
@@ -55,6 +61,7 @@ export default function App() {
   const showReport = me.role === 'Руководитель' || me.role === 'Администратор';
 
   return (
+    <TicketEditProvider value={{ editTicket }}>
     <div className="app">
       <aside>
         <h1>IT-заявки</h1>
@@ -77,5 +84,6 @@ export default function App() {
         : <List me={me} tickets={visible} now={now} mine={me.role === 'Заявитель'} open={(id) => { setSel(id); setView('detail'); }} />}
       </main>
     </div>
+    </TicketEditProvider>
   );
 }

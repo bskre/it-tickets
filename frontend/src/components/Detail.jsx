@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { USERS, uname, fmt, dur, isOpen, sla } from '../lib';
 import { Badge } from './Badge.jsx';
+import { useTicketEdit } from '../contexts/TicketEditContext.jsx';
+import { createComment } from '../api.js';
 
 function Meter({ label, used, lim, late }) {
   const p = Math.min(100, (used / lim) * 100);
@@ -20,39 +22,45 @@ function Meter({ label, used, lim, late }) {
 const NEXT = { 'Новая': ['В работе'], 'В работе': ['Ожидание', 'Решена'], 'Ожидание': ['В работе'], 'Решена': [], 'Закрыта': [] };
 
 export default function Detail({ me, t, now, upd, back }) {
-  const [txt, setTxt] = useState('');
-  const s = sla(t, now);
-  const exec = me.role === 'Исполнитель';
-  const mgr = me.role === 'Руководитель' || me.role === 'Администратор';
-  const own = t.author === me.id;
-  const log = (x, text) => [...x.log, { at: now, who: me.id, text }];
+  const [txt, setTxt] = useState('')
+  const [editError, setEditError] = useState('')
+  const { editTicket } = useTicketEdit()
+  const s = sla(t, now)
+  const exec = me.role === 'Исполнитель'
+  const mgr = me.role === 'Руководитель' || me.role === 'Администратор'
+  const own = t.author === me.id
+  const log = (x, text) => [...x.log, { at: now, who: me.id, text }]
 
-  const move = (st, note) =>
-    upd(t.id, (x) => {
-      const y = { ...x, status: st };
-      if (st === 'В работе' && !x.firstAt) y.firstAt = now;
-      if (st === 'Ожидание') y.pausedAt = now;
-      if (x.status === 'Ожидание') y.pausedTotal = x.pausedTotal + (now - x.pausedAt);
-      if (st === 'Решена') y.resolvedAt = now;
-      if (x.status === 'Решена' && st === 'В работе') y.resolvedAt = null;
-      y.log = log(x, note || 'Статус: ' + st);
-      return y;
-    });
+  const runEdit = async (changes) => {
+    setEditError('')
+    try {
+      await editTicket(t.id, changes);
+    } catch (error) {
+      setEditError(error.message)
+    }
+  };
+  const move = (st) => runEdit({ status: st, assignee: t.assignee })
 
-  const take = () =>
-    upd(t.id, (x) => ({ ...x, assignee: me.id, status: 'В работе', firstAt: x.firstAt || now, log: log(x, 'Взял в работу') }));
+  const take = () => runEdit({ assignee: me.id, status: 'В работе' })
 
-  const assign = (e) =>
-    upd(t.id, (x) => ({ ...x, assignee: e.target.value || null, log: log(x, 'Исполнитель: ' + uname(e.target.value)) }));
+  const assign = (e) => runEdit({ assignee: e.target.value || null, status: t.status })
 
-  const send = () => {
-    if (!txt.trim()) return;
-    upd(t.id, (x) => ({
-      ...x,
-      firstAt: x.firstAt || (x.assignee === me.id ? now : null),
-      comments: [...x.comments, { at: now, who: me.id, text: txt.trim() }],
-    }));
-    setTxt('');
+  const send = async () => {
+    const text = txt.trim();
+    if (!text) return;
+
+    setEditError('');
+    try {
+      const comment = await createComment(t.id, text, me.id);
+      upd(t.id, (x) => ({
+        ...x,
+        firstAt: x.firstAt || (x.assignee === me.id ? comment.at : null),
+        comments: [...x.comments, comment],
+      }));
+      setTxt('');
+    } catch (error) {
+      setEditError(error.message);
+    }
   };
 
   return (
@@ -123,6 +131,7 @@ export default function Detail({ me, t, now, upd, back }) {
                 </>
               )}
             </div>
+            {editError && <p style={{ color: 'var(--bad)' }} role="alert">{editError}</p>}
             {mgr && (
               <>
                 <label>Назначить исполнителя</label>

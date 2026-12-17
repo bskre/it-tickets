@@ -13,8 +13,17 @@ export const dur=ms=>{const m=Math.round(Math.abs(ms)/6e4);return m>=60?Math.flo
 // Время SLA: 24x7 — календарное, 8x5 — рабочие часы пн–пт 9:00–18:00
 export function elapsed(a,b,mode){
  if(mode==='24x7')return Math.max(0,b-a);
- let s=0;const d=new Date(a);d.setHours(0,0,0,0);
- while(d<b){const w=d.getDay();if(w>0&&w<6){const o=new Date(d).setHours(9,0,0,0),c=new Date(d).setHours(18,0,0,0);s+=Math.max(0,Math.min(b,c)-Math.max(a,o))}d.setDate(d.getDate()+1)}
+ let s=0;
+ const d=new Date(a);
+ d.setHours(0,0,0,0);
+ while(d<b){
+  const w=d.getDay();
+  if(w>0&&w<6){
+    const o=new Date(d)
+    .setHours(9,0,0,0),
+    c=new Date(d).setHours(18,0,0,0);
+    s+=Math.max(0,Math.min(b,c)-Math.max(a,o))}d.
+    setDate(d.getDate()+1)}
  return s}
 export function sla(t,now){
  const p=PRIO[t.priority],end=t.resolvedAt||now;
